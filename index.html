@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Churn Predictor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">AI/ML Portfolio Demo</p>
+          <h1>Customer Churn Predictor</h1>
+          <p>
+            Estimate churn risk, explain the model drivers, and generate retention actions from customer behavior signals.
+          </p>
+        </div>
+
+        <section class="panel compact">
+          <h2>Sample Customers</h2>
+          <div class="sample-grid">
+            <button type="button" class="sample-button" data-sample="loyal">Low Risk</button>
+            <button type="button" class="sample-button" data-sample="watchlist">Medium Risk</button>
+            <button type="button" class="sample-button" data-sample="atRisk">High Risk</button>
+          </div>
+        </section>
+
+        <section class="panel compact">
+          <h2>Model Snapshot</h2>
+          <dl class="model-facts">
+            <div>
+              <dt>Method</dt>
+              <dd>Interpretable weighted classifier</dd>
+            </div>
+            <div>
+              <dt>Output</dt>
+              <dd>Probability, risk band, drivers</dd>
+            </div>
+            <div>
+              <dt>Runs</dt>
+              <dd>100% local in the browser</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Prediction Workspace</p>
+            <h2>Customer Profile</h2>
+          </div>
+          <button id="reset-button" type="button" class="ghost">Reset</button>
+        </header>
+
+        <section class="layout-grid">
+          <form id="churn-form" class="panel form-panel">
+            <div class="field-group wide">
+              <label for="customer-name">Customer name</label>
+              <input id="customer-name" name="customerName" type="text" value="Likhith" />
+            </div>
+
+            <div class="field-group">
+              <label for="tenure">Tenure</label>
+              <input id="tenure" name="tenure" type="range" min="0" max="72" value="18" />
+              <span class="readout"><strong id="tenure-value">18</strong> months</span>
+            </div>
+
+            <div class="field-group">
+              <label for="monthly-charges">Monthly charges</label>
+              <input id="monthly-charges" name="monthlyCharges" type="range" min="15" max="250" value="96" />
+              <span class="readout">$<strong id="monthly-charges-value">96</strong> / month</span>
+            </div>
+
+            <div class="field-group">
+              <label for="contract-type">Contract type</label>
+              <select id="contract-type" name="contractType">
+                <option value="monthly">Month-to-month</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="annual">Annual</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="support-tickets">Support tickets</label>
+              <input id="support-tickets" name="supportTickets" type="range" min="0" max="18" value="5" />
+              <span class="readout"><strong id="support-tickets-value">5</strong> in 90 days</span>
+            </div>
+
+            <div class="field-group">
+              <label for="usage-trend">Usage trend</label>
+              <select id="usage-trend" name="usageTrend">
+                <option value="growing">Growing</option>
+                <option value="stable">Stable</option>
+                <option value="declining">Declining</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="payment-issues">Payment issues</label>
+              <input id="payment-issues" name="paymentIssues" type="range" min="0" max="6" value="1" />
+              <span class="readout"><strong id="payment-issues-value">1</strong> recent issues</span>
+            </div>
+
+            <div class="field-group">
+              <label for="engagement-score">Product engagement</label>
+              <input id="engagement-score" name="engagementScore" type="range" min="0" max="100" value="58" />
+              <span class="readout"><strong id="engagement-score-value">58</strong> / 100</span>
+            </div>
+          </form>
+
+          <section class="results-stack">
+            <article class="panel prediction-card">
+              <div class="prediction-header">
+                <div>
+                  <p class="eyebrow">Churn Probability</p>
+                  <h2 id="probability">0%</h2>
+                </div>
+                <span id="risk-badge" class="risk-badge">Risk</span>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span id="meter-fill"></span>
+              </div>
+              <p id="prediction-summary" class="summary"></p>
+            </article>
+
+            <article class="panel">
+              <h2>Top Risk Factors</h2>
+              <div id="factor-list" class="factor-list"></div>
+            </article>
+
+            <article class="panel">
+              <h2>Retention Actions</h2>
+              <ul id="recommendations" class="recommendations"></ul>
+            </article>
+          </section>
+        </section>
+
+        <section class="panel dataset-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Demo Dataset</p>
+              <h2>Training-style customer examples</h2>
+            </div>
+            <span id="dataset-count" class="dataset-count">0 rows</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Tenure</th>
+                  <th>Contract</th>
+                  <th>Tickets</th>
+                  <th>Usage</th>
+                  <th>Engagement</th>
+                  <th>Observed</th>
+                </tr>
+              </thead>
+              <tbody id="dataset-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./data/sample-customers.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
